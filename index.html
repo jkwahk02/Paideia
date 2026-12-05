@@ -10,15 +10,15 @@
 <meta property="og:site_name" content="Paideia · Taejae Learning Suite">
 <meta property="og:title" content="Paideia · Taejae Learning Suite">
 <meta property="og:description" content="Telos, TaeSylla, Ergon and Arete: advising, course design, student and faculty work, and outcomes assessment in one learning cycle at Taejae University.">
-<meta property="og:url" content="https://jkwahk02.github.io/Paideia/">
-<meta property="og:image" content="https://jkwahk02.github.io/Paideia/og.png">
+<meta property="og:url" content="https://paideia.web.app/">
+<meta property="og:image" content="https://paideia.web.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paideia, Taejae Learning Suite: the Telos, TaeSylla, Ergon and Arete constellations around the Paideia logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Paideia · Taejae Learning Suite">
 <meta name="twitter:description" content="Telos, TaeSylla, Ergon and Arete: advising, course design, student and faculty work, and outcomes assessment in one learning cycle at Taejae University.">
-<meta name="twitter:image" content="https://jkwahk02.github.io/Paideia/og.png">
+<meta name="twitter:image" content="https://paideia.web.app/og.png">
 <meta name="theme-color" content="#070B16">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -140,6 +140,9 @@ nav a .pip{width:7px;height:7px;border-radius:50%}
 .go{width:100%;font:inherit;font-weight:500;font-size:15px;color:#FFFFFF;background:#141A2E;border:0;border-radius:10px;padding:11px;cursor:pointer}
 .go:hover{background:#26304F}
 .go:disabled{opacity:.6;cursor:default}
+.go.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;color:#111111;background:#FFFFFF;border:1px solid #CDD2DD}
+.go.gbtn:hover{background:#FFFFFF;border-color:#141A2E}
+.signin .err{margin:10px 0 0}
 .meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:13px;color:#5A6075}
 .meta button{font:inherit;color:#4A5068;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .note{font-size:12px;color:#5A6075;margin:12px 0 0;opacity:.85}
@@ -424,30 +427,8 @@ nav a:hover{transform:scale(1.08);color:var(--gold)}
       <div class="links" id="links">
       <a href="#top" id="nav-home">Home</a>
       <a href="#about" id="nav-about">About</a>
-      <a href="#settings" id="navSettings" aria-controls="setPop">Settings</a>
       </div>
       
-      <div class="set-pop" id="setPop" role="dialog" aria-label="Settings">
-        <h3>Settings</h3>
-        <div class="set-row">
-          <div>
-            <b>Google Calendar</b>
-            <span class="set-state" id="gcalState">Not connected</span>
-            <p>Connect once here. Telos adds advising meetings and TaeSylla exports class schedules to your calendar without asking again.</p>
-          </div>
-          <button type="button" id="gcalBtn">Connect</button>
-        </div>
-      </div>
-      <div class="set-pop" id="pwPop" role="dialog" aria-label="Change password">
-        <h3>Change password</h3>
-        <form class="pw-form" id="pwChange" novalidate>
-          <label for="pwc1">New password<input type="password" id="pwc1" autocomplete="new-password" placeholder="At least 8 characters"></label>
-          <label for="pwc2">Confirm password<input type="password" id="pwc2" autocomplete="new-password"></label>
-          <p class="pw-msg" id="pwcMsg" role="alert"></p>
-          <button type="submit" id="pwcGo">Save password</button>
-          <p class="pw-note">One password for Paideia, Telos, TaeSylla and Ergon.</p>
-        </form>
-      </div>
       <div class="acct" id="acct">
         <button type="button" id="acctBtn">Sign in</button>
       </div>
@@ -480,20 +461,10 @@ nav a:hover{transform:scale(1.08);color:var(--gold)}
     <div class="core">
       <form class="signin" id="signin" novalidate>
         <h2>One sign-in for the whole suite</h2>
-        <p class="lead">Sign in once with your Taejae email and the same password you use for Telos, TaeSylla and Ergon.</p>
-        <div class="field"><label for="email">Taejae email</label><input id="email" type="email" autocomplete="username" placeholder="name@taejae.ac.kr"></div>
-        <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
+        <p class="lead">Sign in with your Taejae Google account. Ergon and Arete open already signed in.</p>
+        <button type="submit" class="go gbtn" id="go"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Sign in with Google</span></button>
         <p class="err" id="err" role="alert"></p>
-        <button class="go" type="submit" id="go">Sign in</button>
         <div class="meta" style="justify-content:flex-end"><button type="button" id="peek">Look around first</button></div>
-      </form>
-      <form class="signin" id="pwform" hidden novalidate>
-        <h2>Set your password</h2>
-        <p class="lead">This is your first sign-in. Choose a new password; it works in every app of the suite.</p>
-        <div class="field"><label for="pw1">New password</label><input id="pw1" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
-        <div class="field"><label for="pw2">Confirm password</label><input id="pw2" type="password" autocomplete="new-password"></div>
-        <p class="err" id="err2" role="alert"></p>
-        <button class="go" type="submit" id="go2">Set password and continue</button>
       </form>
       <div class="motto" id="motto" hidden>
         <span class="mq"><b>Purpose</b> guides a well-designed <b>course</b>, and the course gives shape to the <b>work</b>. Through that work <b>excellence</b> is revealed, and it fulfils its <b>purpose</b>.</span>
@@ -518,8 +489,8 @@ nav a:hover{transform:scale(1.08);color:var(--gold)}
         <ul class="apps">
           <li><a class="app-link" data-app-link="telos" href="https://jkwahk02.github.io/Telos/" target="_blank" rel="opener" aria-label="Open Telos"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#185FA5"/><polyline points="48,26 37,38 29,47 22,57" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none"/><g fill="#fff"><circle cx="37" cy="38" r="3"/><circle cx="29" cy="47" r="3"/><circle cx="22" cy="57" r="3"/><path d="M48 12 L51.5 22.5 L62 26 L51.5 29.5 L48 40 L44.5 29.5 L34 26 L44.5 22.5 Z"/></g></svg></a><div><a class="app-link" data-app-link="telos" href="https://jkwahk02.github.io/Telos/" target="_blank" rel="opener"><strong>Telos</strong></a><span class="g">τέλος · purpose</span><span class="d">Advising and academic planning</span><p class="x">Students set goals and plan their courses with their advisor. Advisors keep a record of every meeting, and chairs see the whole program.</p><p class="lg">Logo: Polaris, the North Star, at the end of the Little Dipper. It keeps a fixed direction, as a purpose does.</p><ul class="f"><li>Advising meetings and logs</li><li>Booking by office hours</li><li>Graduation requirements</li><li>Course plan by term</li><li>Program view for chairs</li></ul></div><span class="st">In operation</span></li>
           <li><a class="app-link" data-app-link="taesylla" href="https://jkwahk02.github.io/TaeSyllaPro/" target="_blank" rel="opener" aria-label="Open TaeSylla"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#2E7D5B"/><polyline points="22,20 22,54 56,54" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none"/><line x1="22" y1="20" x2="56" y2="54" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/><g fill="#fff"><circle cx="22" cy="20" r="3.4"/><circle cx="22" cy="37" r="3"/><circle cx="22" cy="54" r="4.4"/><circle cx="39" cy="54" r="3"/><circle cx="56" cy="54" r="3.4"/></g></svg></a><div><a class="app-link" data-app-link="taesylla" href="https://jkwahk02.github.io/TaeSyllaPro/" target="_blank" rel="opener"><strong>TaeSylla</strong></a><span class="g">σίλλυβος · syllabus</span><span class="d">Course design and syllabus</span><p class="x">Faculty design each course in one place and publish the syllabus that students read. Chairs keep the curriculum map.</p><p class="lg">Logo: Norma, the carpenter’s square. A square sets true lines, as a syllabus sets the shape of a course.</p><ul class="f"><li>Syllabus and schedule</li><li>CLOs and rubrics</li><li>Readings and lesson plans</li><li>Curriculum map</li><li>Course Finder</li></ul></div><span class="st">In operation</span></li>
-          <li><a class="app-link" data-app-link="ergon" href="https://jkwahk02.github.io/Ergon/" target="_blank" rel="opener" aria-label="Open Ergon"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#B45309"/><polygon points="27,24 50,21 56,52 21,55" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none"/><g fill="#fff"><circle cx="27" cy="24" r="3.8"/><circle cx="50" cy="21" r="3.8"/><circle cx="56" cy="52" r="4.4"/><circle cx="21" cy="55" r="3.8"/></g></svg></a><div><a class="app-link" data-app-link="ergon" href="https://jkwahk02.github.io/Ergon/" target="_blank" rel="opener"><strong>Ergon</strong></a><span class="g">ἔργον · work</span><span class="d">Studios and showrooms for student and faculty work</span><p class="x">Students and faculty keep their work in studios, from team projects to faculty lectures and special talks, and send it to showrooms. The class or invited guests view it there, and faculty rate student work.</p><p class="lg">Logo: the Keystone of Hercules, the hero of the twelve labours. It stands for work that is made and shown.</p><ul class="f"><li>Studios for team projects and faculty lectures</li><li>Showrooms with dated sessions</li><li>Invitations for class or guests</li><li>Rubric rating next to the work</li><li>Votes and comments</li></ul></div><span class="st">Pilot · open</span></li>
-          <li><a class="app-link" data-app-link="arete" href="https://jkwahk02.github.io/Arete/" target="_blank" rel="opener" aria-label="Open Arete"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#502579"/><polyline points="19,30 26,46 38,52 50,46 57,30" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none"/><g fill="#fff"><circle cx="19" cy="30" r="3.6"/><circle cx="26" cy="46" r="3.6"/><circle cx="38" cy="52" r="5"/><circle cx="50" cy="46" r="3.6"/><circle cx="57" cy="30" r="3.6"/></g></svg></a><div><a class="app-link" data-app-link="arete" href="https://jkwahk02.github.io/Arete/" target="_blank" rel="opener"><strong>Arete</strong></a><span class="g">ἀρετή · excellence</span><span class="d">Learning outcomes assessment</span><p class="x">Arete turns the ratings from Ergon into course and program outcomes, and keeps the record for accreditation.</p><p class="lg">Logo: Corona Borealis, the Northern Crown. A crown honours excellence that has been reached.</p><ul class="f"><li>Rubric to CLO, PLO and ILO</li><li>Student progress over terms</li><li>Course reports for faculty</li><li>Program results for chairs</li><li>Closing the loop</li></ul></div><span class="st">Pilot · open</span></li>
+          <li><a class="app-link" data-app-link="ergon" href="/ergon/" target="_blank" rel="opener" aria-label="Open Ergon"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#B45309"/><polygon points="27,24 50,21 56,52 21,55" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none"/><g fill="#fff"><circle cx="27" cy="24" r="3.8"/><circle cx="50" cy="21" r="3.8"/><circle cx="56" cy="52" r="4.4"/><circle cx="21" cy="55" r="3.8"/></g></svg></a><div><a class="app-link" data-app-link="ergon" href="/ergon/" target="_blank" rel="opener"><strong>Ergon</strong></a><span class="g">ἔργον · work</span><span class="d">Studios and showrooms for student and faculty work</span><p class="x">Students and faculty keep their work in studios, from team projects to faculty lectures and special talks, and send it to showrooms. The class or invited guests view it there, and faculty rate student work.</p><p class="lg">Logo: the Keystone of Hercules, the hero of the twelve labours. It stands for work that is made and shown.</p><ul class="f"><li>Studios for team projects and faculty lectures</li><li>Showrooms with dated sessions</li><li>Invitations for class or guests</li><li>Rubric rating next to the work</li><li>Votes and comments</li></ul></div><span class="st">Pilot · open</span></li>
+          <li><a class="app-link" data-app-link="arete" href="/arete/" target="_blank" rel="opener" aria-label="Open Arete"><svg viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#502579"/><polyline points="19,30 26,46 38,52 50,46 57,30" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none"/><g fill="#fff"><circle cx="19" cy="30" r="3.6"/><circle cx="26" cy="46" r="3.6"/><circle cx="38" cy="52" r="5"/><circle cx="50" cy="46" r="3.6"/><circle cx="57" cy="30" r="3.6"/></g></svg></a><div><a class="app-link" data-app-link="arete" href="/arete/" target="_blank" rel="opener"><strong>Arete</strong></a><span class="g">ἀρετή · excellence</span><span class="d">Learning outcomes assessment</span><p class="x">Arete turns the ratings from Ergon into course and program outcomes, and keeps the record for accreditation.</p><p class="lg">Logo: Corona Borealis, the Northern Crown. A crown honours excellence that has been reached.</p><ul class="f"><li>Rubric to CLO, PLO and ILO</li><li>Student progress over terms</li><li>Course reports for faculty</li><li>Program results for chairs</li><li>Closing the loop</li></ul></div><span class="st">Pilot · open</span></li>
         </ul>
       </div>
     </div>
@@ -533,14 +504,13 @@ nav a:hover{transform:scale(1.08);color:var(--gold)}
   </div>
 </footer>
 
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function(){
   const APPS = {
     telos:{name:"Telos",greek:"τέλος",mean:"purpose",star:"Polaris",def:"Advising and academic planning",body:"Students set goals and plan courses with their advisor. Advisors keep the record; program chairs see advising load.",tp:"Student · Advisor · Program chair",status:"In operation",href:"https://jkwahk02.github.io/Telos/"},
     taesylla:{name:"TaeSylla",greek:"σίλλυβος",mean:"syllabus",star:"Norma",def:"Course design and syllabus",body:"Faculty design each course with its CLOs, tasks, rubrics and schedule. Students read the published syllabus of their current, planned and past courses and look for more in Course Finder. Program chairs keep the curriculum map.",tp:"Faculty · Program chair · Student",status:"In operation",href:"https://jkwahk02.github.io/TaeSyllaPro/"},
-    ergon:{name:"Ergon",greek:"ἔργον",mean:"work",star:"Hercules",def:"Studios and showrooms for student and faculty work",body:"Students and faculty keep their work in studios, from team projects to lectures and special talks, and send it to showrooms. The host invites the class or guests, and student work is rated right next to it.",tp:"Creator · Host · Invitee",status:"Pilot · open",href:"https://jkwahk02.github.io/Ergon/"},
-    arete:{name:"Arete",greek:"ἀρετή",mean:"excellence",star:"Corona Borealis",def:"Learning outcomes assessment",body:"Turns the ratings from Ergon into course and program outcomes at the CLO, PLO and ILO level.",tp:"Faculty · Program chair · Committee",status:"Pilot · open",href:"https://jkwahk02.github.io/Arete/"}
+    ergon:{name:"Ergon",greek:"ἔργον",mean:"work",star:"Hercules",def:"Studios and showrooms for student and faculty work",body:"Students and faculty keep their work in studios, from team projects to lectures and special talks, and send it to showrooms. The host invites the class or guests, and student work is rated right next to it.",tp:"Creator · Host · Invitee",status:"Pilot · open",href:"/ergon/"},
+    arete:{name:"Arete",greek:"ἀρετή",mean:"excellence",star:"Corona Borealis",def:"Learning outcomes assessment",body:"Turns the ratings from Ergon into course and program outcomes at the CLO, PLO and ILO level.",tp:"Faculty · Program chair · Committee",status:"Pilot · open",href:"/arete/"}
   };
   const ORDER = ["telos","taesylla","ergon","arete"];
   const ANG = {telos:215,taesylla:325,ergon:35,arete:145};
@@ -678,69 +648,56 @@ nav a:hover{transform:scale(1.08);color:var(--gold)}
   card.addEventListener("mouseenter",()=>clearTimeout(hideT));
   card.addEventListener("mouseleave",hide);
 
-  /* sign-in: the same Supabase accounts as Telos, TaeSylla and Ergon.
-     The session is kept in sessionStorage under a key every suite app reads (same origin).
-     Apps open in a new tab; with an opener (rel="opener", window.open without noopener) the browser
-     copies this tab's sessionStorage into it, so the app skips its sign-in. Closing a tab signs it out.
-     Each tab then renews its copy on its own, so after about an hour one tab may be signed out. */
-  const SUPABASE_URL = "https://ecktuualyuvctixlkjve.supabase.co";
-  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVja3R1dWFseXV2Y3RpeGxranZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUxOTczOTgsImV4cCI6MjA5MDc3MzM5OH0.EauKNa2US2VQ4dTdCzx0DBZXlw4OR-CQnlMRuulYfB8";
-  const SUITE_KEY = "paideia_session";
-  const SUITE_KEYS = ["paideia_session", "telos_faculty_session", "telos_student_session", "taesylla_session", "ergon_session", "paideia_gcal"];
-  // Google Calendar: one token for the suite (same Google client as Telos and TaeSylla). Google gives the
-  // browser an access token for about an hour and no refresh token, so it lives in this tab only.
-  const GCAL_CLIENT_ID = "290444850759-26d8ch9qjk7hvsudgavlqi8tdngsgism.apps.googleusercontent.com";
-  const GCAL_SCOPE = "https://www.googleapis.com/auth/calendar";
-  const GCAL_KEY = "paideia_gcal";
-  let sbUser = null, role = null, meName = "", attempts = 0, lockedOut = false;
-  const form = document.getElementById("signin"), err = document.getElementById("err");
-  const email = document.getElementById("email"), pw = document.getElementById("pw"), go = document.getElementById("go");
-  const pwform = document.getElementById("pwform"), err2 = document.getElementById("err2"), go2 = document.getElementById("go2");
+  /* sign-in: the Taejae Google account through Firebase, as in Ergon and Arete. They live on this same site
+     (paideia.web.app/ergon/, /arete/), so one sign-in here signs them in too, and signing out anywhere signs out
+     everywhere. Telos and TaeSylla are still on GitHub Pages with their own sign-in until they move here.
+     8 hours without use in any suite tab signs you out (the same key as Ergon and Arete). */
+  const FIREBASE_CONFIG = { apiKey: "AIzaSyASF5XZK-0s6Qg0nJQPrfJgDBrJhN0gDh0", authDomain: "telos-494207.firebaseapp.com", projectId: "telos-494207", appId: "1:290444850759:web:912b6f2d51bafd5cd6e362", messagingSenderId: "290444850759" };
+  const GATEWAY_URL = "https://script.google.com/macros/s/AKfycbx63GSj_76dQUEvw1b9iW1lOpw2vW4X1yZvm_aGnxrz2bUSYC2C8lp1W3K19PT7b6u1/exec";
+  const ALLOWED = "taejae.ac.kr", FB_VER = "10.14.1";
+  const IDLE_MS = 8*3600*1000, LAST_KEY = "paideia_last_active";
+  let fb = null, auth = null, fbReady = null, fbUser = null, role = null, meName = "", lastTouch = 0;
+  const form = document.getElementById("signin"), err = document.getElementById("err"), go = document.getElementById("go");
   const motto = document.getElementById("motto"), acct = document.getElementById("acct");
+  const goLabel = go.querySelector("span");
 
-  // Tabs opened from Paideia start with a copy of one session. Supabase rotates the refresh token on every renewal,
-  // so a tab hands each renewed session to the other suite tabs (same origin), and takes a newer one for the same
-  // person from them. Without this, the next tab to renew would be refused and the session revoked.
-  var SUITE_CH = "BroadcastChannel" in window ? new BroadcastChannel("paideia_suite") : null;
-  function saveSession(quiet){
-    try{ sessionStorage.setItem(SUITE_KEY, JSON.stringify(sbUser)); }catch(e){}
-    if(!quiet && SUITE_CH && sbUser) SUITE_CH.postMessage({ session: sbUser });
+  function lastActive(){ try{ return Number(localStorage.getItem(LAST_KEY)) || 0; }catch(e){ return 0; } }
+  function markActive(force){ const t = Date.now(); if(!force && t - lastTouch < 60000) return; lastTouch = t; try{ localStorage.setItem(LAST_KEY, String(t)); }catch(e){} }
+  function idleTooLong(){ const a = lastActive(); return !!a && Date.now() - a > IDLE_MS; }
+  ["pointerdown","keydown","scroll"].forEach(ev=>window.addEventListener(ev, ()=>{ if(fbUser) markActive(); }, {passive:true}));
+  function checkIdle(){ if(fbUser && idleTooLong()) signOut(); }
+  document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") checkIdle(); });
+  setInterval(checkIdle, 60000);
+
+  // Firebase, loaded once; resolves with the kept sign-in (or null)
+  function loadFirebase(){
+    if(fbReady) return fbReady;
+    fbReady = Promise.all([import("https://www.gstatic.com/firebasejs/"+FB_VER+"/firebase-app.js"), import("https://www.gstatic.com/firebasejs/"+FB_VER+"/firebase-auth.js")])
+      .then(m=>{ fb = m[1]; auth = fb.getAuth(m[0].initializeApp(FIREBASE_CONFIG)); return fb.setPersistence(auth, fb.browserLocalPersistence); })
+      .then(()=>new Promise(res=>{
+        let first = true;
+        fb.onAuthStateChanged(auth, u=>{
+          if(first){ first = false; res(u); return; }
+          // later changes come from other suite tabs: signed out there, signed out here
+          if(!u && fbUser){ fbUser = null; role = null; meName = ""; setLinks(); lock(); }
+        });
+      }));
+    return fbReady;
   }
-  if(SUITE_CH) SUITE_CH.onmessage = e => {
-    const s = e.data && e.data.session, me = sbUser && sbUser.user && sbUser.user.email;
-    if(!s || !s.access_token || !me || !s.user || s.user.email !== me || (s.expires_at || 0) <= (sbUser.expires_at || 0)) return;
-    sbUser = s; saveSession(true);
-  };
-  function clearSessions(){ try{ SUITE_KEYS.forEach(k=>sessionStorage.removeItem(k)); }catch(e){} }
-  // the newest session any suite app left in this tab
-  function newestSession(){
-    return SUITE_KEYS.map(k=>{ try{ return JSON.parse(sessionStorage.getItem(k)||"null"); }catch(e){ return null; } })
-      .filter(x=>x && x.access_token).sort((a,b)=>(b.expires_at||0)-(a.expires_at||0))[0] || null;
-  }
-  async function fresh(){
-    if(!sbUser?.access_token) return false;
-    if(sbUser.expires_at && sbUser.expires_at*1000 - Date.now() > 60000) return true;
-    if(!sbUser.refresh_token) return false;
+  // name and role from the gateway (faculty or student); the Google name until it answers
+  async function profile(user){
     try{
-      const r = await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=refresh_token", { method:"POST",
-        headers:{ apikey:SUPABASE_KEY, "Content-Type":"application/json" }, body: JSON.stringify({ refresh_token: sbUser.refresh_token }) });
-      if(!r.ok) return false;
-      sbUser = await r.json(); saveSession(); return true;
-    }catch(e){ return false; }
+      const r = await fetch(GATEWAY_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ op:"me", idToken: await user.getIdToken() }) });
+      const j = await r.json();
+      if(!j.ok || !fbUser) return;
+      role = j.data.student ? "student" : j.data.faculty ? "faculty" : null;
+      meName = j.data.name || meName; setLinks(); renderAcct(fbUser.email.toLowerCase());
+    }catch(e){}
   }
-  const authHeaders = ()=>({ apikey:SUPABASE_KEY, Authorization:"Bearer "+sbUser.access_token, "Content-Type":"application/json" });
-  const meEmail = ()=>String(sbUser?.user?.email||"").toLowerCase();
-  // faculty or student, and whether this is the first sign-in
-  async function profile(){
-    const q = "?email=eq."+encodeURIComponent(meEmail())+"&select=name_en,must_change_password";
-    for(const [table, r] of [["faculty_profiles","faculty"],["students","student"]]){
-      try{
-        const res = await fetch(SUPABASE_URL+"/rest/v1/"+table+q, { headers: authHeaders() });
-        const rows = res.ok ? await res.json() : [];
-        if(rows.length) return { role:r, name: rows[0].name_en || "", must: rows[0].must_change_password === true };
-      }catch(e){}
-    }
-    return { role:null, name:"", must:false };
+  function enter(user){
+    fbUser = user; meName = user.displayName || ""; role = null;
+    unlock(String(user.email || "").toLowerCase());
+    profile(user);
   }
   // Telos has a separate app for students
   function setLinks(){
@@ -749,11 +706,11 @@ nav a:hover{transform:scale(1.08);color:var(--gold)}
   }
   function unlock(who){
     signedIn = !!who; sky.classList.remove("locked");
-    form.hidden = true; pwform.hidden = true; motto.hidden = false;
+    form.hidden = true; motto.hidden = false;
     renderAcct(who);
     if(W < 640) show(current || "telos");
   }
-  // signed in: avatar, name and a menu (name and email, Settings, Sign out), as in Telos
+  // signed in: avatar, name and a menu (name and email, Sign out), as in Telos
   function renderAcct(who){
     acct.innerHTML = "";
     if(who){
@@ -762,11 +719,10 @@ nav a:hover{transform:scale(1.08);color:var(--gold)}
       const ini = name.split(/[\s._-]+/).filter(Boolean).map(s=>s[0]).join("").slice(0,2).toUpperCase();
       acct.innerHTML = '<button type="button" class="acct-btn" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu">'+
         '<span class="avatar" aria-hidden="true">'+clean(ini)+'</span><span class="acct-name">'+clean(name)+'</span>'+(role ? '<span class="role-badge">'+(role === "student" ? "Student" : "Faculty")+'</span>' : '')+'<span class="caret" aria-hidden="true">▾</span></button>'+
-        '<div class="acct-menu" id="acctMenu"><div class="who"><b>'+clean(name)+'</b><span>'+(role === "student" ? "Student" : role === "faculty" ? "Professor" : "")+'</span><span>'+clean(who)+'</span></div><button type="button" id="acctPw">Change password</button><button type="button" id="acctOut" class="out">Sign out</button></div>';
+        '<div class="acct-menu" id="acctMenu"><div class="who"><b>'+clean(name)+'</b><span>'+(role === "student" ? "Student" : role === "faculty" ? "Professor" : "")+'</span><span>'+clean(who)+'</span></div><button type="button" id="acctOut" class="out">Sign out</button></div>';
       const btn = document.getElementById("acctBtn"), menu = document.getElementById("acctMenu");
-      btn.onclick = e=>{ e.stopPropagation(); setOpen(false); setGear(false); const on = !menu.classList.contains("on"); menu.classList.toggle("on", on); btn.setAttribute("aria-expanded", String(on)); };
+      btn.onclick = e=>{ e.stopPropagation(); setMenu(false); const on = !menu.classList.contains("on"); menu.classList.toggle("on", on); btn.setAttribute("aria-expanded", String(on)); };
       menu.onclick = e=>e.stopPropagation();
-      document.getElementById("acctPw").onclick = e=>{ e.stopPropagation(); setAcct(false); setGear(false); setPw(true); };
       document.getElementById("acctOut").onclick = ()=>{ setAcct(false); signOut(); };
     } else {
       acct.innerHTML = '<button type="button" id="acctBtn">Sign in</button>';
@@ -778,140 +734,48 @@ nav a:hover{transform:scale(1.08);color:var(--gold)}
     if(m){ m.classList.toggle("on", on); b.setAttribute("aria-expanded", String(on)); }
   }
   function lock(){
-    signedIn=false; sky.classList.add("locked"); form.hidden=false; pwform.hidden=true; motto.hidden=true;
-    card.classList.remove("show"); sky.classList.remove("showing"); pw.value=""; err.textContent=""; renderAcct(null);
-    sky.scrollIntoView({behavior: reduce?"auto":"smooth", block:"start"}); setTimeout(()=>email.focus(),300);
+    signedIn=false; sky.classList.add("locked"); form.hidden=false; motto.hidden=true;
+    card.classList.remove("show"); sky.classList.remove("showing"); err.textContent=""; renderAcct(null);
+    sky.scrollIntoView({behavior: reduce?"auto":"smooth", block:"start"}); setTimeout(()=>go.focus(),300);
   }
-  // signing out here signs out of every suite app in this tab; the refresh token is revoked too
-  function gcalShared(){
-    try{ const g = JSON.parse(sessionStorage.getItem(GCAL_KEY)||"null"); return g && g.exp - Date.now() > 60000 ? g : null; }catch(e){ return null; }
-  }
-  const gcalState = document.getElementById("gcalState"), gcalBtn = document.getElementById("gcalBtn");
-  function renderSettings(){
-    const g = gcalShared();
-    gcalBtn.disabled = !sbUser;
-    gcalBtn.className = g ? "quiet" : "";
-    gcalBtn.textContent = g ? "Disconnect" : "Connect";
-    gcalState.className = "set-state" + (g ? " ok" : "");
-    gcalState.textContent = !sbUser ? "Sign in first" : g ? "Connected" + (g.email ? " as " + g.email : "") : "Not connected";
-  }
-  gcalBtn.addEventListener("click", ()=>{
-    if(gcalShared()){ try{ sessionStorage.removeItem(GCAL_KEY); }catch(e){} renderSettings(); return; }
-    if(typeof google === "undefined" || !google.accounts?.oauth2){ gcalState.textContent = "Google sign-in could not load here. Try again on the live site."; return; }
-    google.accounts.oauth2.initTokenClient({
-      client_id: GCAL_CLIENT_ID, scope: GCAL_SCOPE, prompt: "select_account", hint: meEmail() || undefined,
-      callback: resp=>{
-        if(resp.error){ gcalState.textContent = "Google sign-in failed: " + resp.error; return; }
-        try{ sessionStorage.setItem(GCAL_KEY, JSON.stringify({ token: resp.access_token, exp: Date.now() + (resp.expires_in || 3600)*1000, email: meEmail() })); }catch(e){}
-        renderSettings();
-      },
-      error_callback: err=>{ gcalState.textContent = err && err.type === "popup_failed_to_open" ? "The browser blocked the Google window. Allow pop-ups for this site and try again." : "Google sign-in was not completed."; },
-    }).requestAccessToken();
-  });
+  // signing out here signs out of Ergon and Arete too (the same site)
   function signOut(){
-    if(sbUser?.access_token) fetch(SUPABASE_URL+"/auth/v1/logout?scope=local", { method:"POST", headers: authHeaders() }).catch(()=>{});
-    sbUser = null; role = null; clearSessions(); setLinks(); renderSettings(); lock();
-  }
-  async function afterAuth(){
-    const p = await profile(); role = p.role; meName = p.name; setLinks();
-    if(p.must){ form.hidden = true; pwform.hidden = false; err2.textContent = ""; document.getElementById("pw1").focus(); return; }
-    unlock(meEmail()); renderSettings();
+    fbUser = null; role = null; meName = ""; setLinks();
+    if(fb && auth) fb.signOut(auth);
+    lock();
   }
   form.addEventListener("submit", async e=>{
     e.preventDefault();
-    if(lockedOut) return;
-    const v = email.value.trim();
-    if(!v || !pw.value){ err.textContent = "Email and password are required."; return; }
-    if(!/@taejae\.ac\.kr$/i.test(v)){ err.textContent = "Please use your @taejae.ac.kr email."; email.focus(); return; }
-    go.disabled = true; go.textContent = "Signing in…"; err.textContent = "";
+    go.disabled = true; goLabel.textContent = "Signing in…"; err.textContent = "";
     try{
-      const r = await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=password", { method:"POST",
-        headers:{ apikey:SUPABASE_KEY, "Content-Type":"application/json" }, body: JSON.stringify({ email:v, password:pw.value }) });
-      const data = await r.json();
-      if(!r.ok) throw new Error(data.error_description || data.msg || "Sign-in failed");
-      sbUser = data; saveSession(); attempts = 0; pw.value = "";
-      await afterAuth();
+      await loadFirebase();
+      const p = new fb.GoogleAuthProvider(); p.setCustomParameters({ hd: ALLOWED, prompt: "select_account" });
+      const r = await fb.signInWithPopup(auth, p);
+      const em = String(r.user.email || "").toLowerCase();
+      if(!em.endsWith("@"+ALLOWED)){ await fb.signOut(auth); throw new Error("Please sign in with your @"+ALLOWED+" account (you used "+em+")."); }
+      markActive(true); enter(r.user);
     }catch(ex){
-      attempts++;
-      if(attempts >= 5){
-        lockedOut = true; err.textContent = "Too many failed attempts. Please wait 30 seconds.";
-        setTimeout(()=>{ attempts = 0; lockedOut = false; err.textContent = ""; }, 30000);
-      } else err.textContent = ex.message;
+      if(!(ex && ex.code === "auth/popup-closed-by-user")) err.textContent = (ex && ex.message) || "Sign-in failed";
     }
-    go.disabled = false; go.textContent = "Sign in";
+    go.disabled = false; goLabel.textContent = "Sign in with Google";
   });
-  pwform.addEventListener("submit", async e=>{
-    e.preventDefault();
-    const p1 = document.getElementById("pw1").value, p2 = document.getElementById("pw2").value;
-    if(p1.length < 8){ err2.textContent = "Password must be at least 8 characters."; return; }
-    if(p1 !== p2){ err2.textContent = "Passwords do not match."; return; }
-    go2.disabled = true; go2.textContent = "Saving…"; err2.textContent = "";
-    try{
-      await fresh();
-      const r = await fetch(SUPABASE_URL+"/auth/v1/user", { method:"PUT", headers: authHeaders(), body: JSON.stringify({ password:p1 }) });
-      if(!r.ok){ const j = await r.json().catch(()=>({})); throw new Error(j.msg || j.message || "Password change failed"); }
-      const table = role === "student" ? "students" : "faculty_profiles";
-      const pr = await fetch(SUPABASE_URL+"/rest/v1/"+table+"?email=eq."+encodeURIComponent(meEmail()), { method:"PATCH", headers: authHeaders(), body: JSON.stringify({ must_change_password:false }) });
-      if(!pr.ok) throw new Error("Profile update failed: "+pr.status);
-      document.getElementById("pw1").value = ""; document.getElementById("pw2").value = "";
-      unlock(meEmail());
-    }catch(ex){ err2.textContent = ex.message; }
-    go2.disabled = false; go2.textContent = "Set password and continue";
-  });
-  [email,pw].forEach(i=>i.addEventListener("input",()=>err.textContent=""));
   document.getElementById("peek").addEventListener("click",()=>unlock(null));
   document.getElementById("acctBtn").onclick = lock;
-  // a session left by any suite app in this tab signs this page in too
-  (async ()=>{
-    const saved = newestSession();
-    if(!saved) return;
-    sbUser = saved;
-    // the token must still be accepted by Supabase, not just unexpired
-    const ok = await fresh() && await fetch(SUPABASE_URL+"/auth/v1/user", { headers: authHeaders() }).then(r=>r.ok).catch(()=>false);
-    if(ok){ saveSession(); await afterAuth(); } else { sbUser = null; clearSessions(); }
-  })();
+  // a sign-in kept from here, Ergon or Arete signs this page in too
+  loadFirebase().then(u=>{
+    if(!u) return;
+    if(idleTooLong()){ fb.signOut(auth); return; }
+    markActive(true); enter(u);
+  }, ex=>console.warn("Paideia: sign-in did not load -", ex && ex.message));
   document.querySelectorAll("nav a[data-focus]").forEach(a=>a.addEventListener("click",e=>{
     e.preventDefault(); if(sky.classList.contains("locked")) unlock(null);
     sky.scrollIntoView({behavior: reduce?"auto":"smooth", block:"start"});
     setTimeout(()=>{ const el=document.getElementById(a.dataset.focus); el.focus({preventScroll:true}); show(a.dataset.focus,true); }, reduce?0:350);
   }));
 
-  // Open ▾ and the settings gear: one popover at a time, closed by a click outside or Escape
-  const setPop = document.getElementById("setPop");
-  function setOpen(){}   // the Open menu is gone: the constellations and the About list open the apps
-  function setGear(on){ setPop.classList.toggle("on", on); if(on) renderSettings(); }
-  // Settings is its own menu item, as in Telos, TaeSylla and Ergon; the account menu holds only Sign out
-  document.getElementById("navSettings").addEventListener("click", e=>{
-    e.preventDefault(); e.stopPropagation(); setOpen(false); setAcct(false); setMenu(false);
-    setGear(!setPop.classList.contains("on"));
-  });
-  setPop.addEventListener("click", e=>e.stopPropagation());
-  document.addEventListener("click", ()=>{ setOpen(false); setGear(false); setAcct(false); setPw(false); });
-  // Change password: one Supabase account for the whole suite, so the new password works in every app at once
-  const pwPop = document.getElementById("pwPop"), pwcMsg = document.getElementById("pwcMsg"), pwcGo = document.getElementById("pwcGo");
-  function setPw(on){
-    pwPop.classList.toggle("on", on);
-    if(on){ pwcMsg.textContent = ""; pwcMsg.className = "pw-msg"; setTimeout(()=>document.getElementById("pwc1").focus(), 0); }
-  }
-  pwPop.addEventListener("click", e=>e.stopPropagation());
-  document.getElementById("pwChange").addEventListener("submit", async e=>{
-    e.preventDefault();
-    const p1 = document.getElementById("pwc1").value, p2 = document.getElementById("pwc2").value;
-    pwcMsg.className = "pw-msg";
-    if(p1.length < 8){ pwcMsg.textContent = "Password must be at least 8 characters."; return; }
-    if(p1 !== p2){ pwcMsg.textContent = "Passwords do not match."; return; }
-    pwcGo.disabled = true; pwcGo.textContent = "Saving…"; pwcMsg.textContent = "";
-    try{
-      if(!(await fresh())) throw new Error("Please sign in again.");
-      const r = await fetch(SUPABASE_URL+"/auth/v1/user", { method:"PUT", headers: authHeaders(), body: JSON.stringify({ password:p1 }) });
-      if(!r.ok){ const j = await r.json().catch(()=>({})); throw new Error(j.msg || j.message || "Password change failed"); }
-      document.getElementById("pwc1").value = ""; document.getElementById("pwc2").value = "";
-      pwcMsg.className = "pw-msg ok"; pwcMsg.textContent = "Saved. Use the new password in every app.";
-    }catch(ex){ pwcMsg.textContent = ex.message; }
-    pwcGo.disabled = false; pwcGo.textContent = "Save password";
-  });
-  document.addEventListener("keydown", e=>{ if(e.key === "Escape"){ setOpen(false); setGear(false); setAcct(false); setPw(false); } });
-  renderSettings();
+  // the account menu closes on a click outside or Escape
+  document.addEventListener("click", ()=>setAcct(false));
+  document.addEventListener("keydown", e=>{ if(e.key === "Escape") setAcct(false); });
   const menuBtn = document.getElementById("menuBtn"), links = document.getElementById("links");
   function setMenu(open){ links.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", String(open)); }
   menuBtn.addEventListener("click", e=>{ e.stopPropagation(); setMenu(!links.classList.contains("open")); });
