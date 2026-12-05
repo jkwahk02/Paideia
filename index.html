@@ -690,7 +690,7 @@ nav a:hover{transform:scale(1.08);color:var(--gold)}
       const r = await fetch(GATEWAY_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ op:"me", idToken: await user.getIdToken() }) });
       const j = await r.json();
       if(!j.ok || !fbUser) return;
-      role = j.data.student ? "student" : j.data.faculty ? "faculty" : null;
+      role = j.data.faculty ? "faculty" : j.data.student ? "student" : null;   // faculty first, as before: some faculty also have a student row
       meName = j.data.name || meName; setLinks(); renderAcct(fbUser.email.toLowerCase());
     }catch(e){}
   }
