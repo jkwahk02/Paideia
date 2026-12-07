@@ -696,7 +696,11 @@ nav a:hover{transform:scale(1.08);color:var(--gold)}
   }
   function enter(user){
     fbUser = user; meName = user.displayName || ""; role = null;
-    unlock(String(user.email || "").toLowerCase());
+    const em = String(user.email || "").toLowerCase();
+    // a sign-in kept from Ergon by a Gmail guest (12-06): shown as a guest, signed in for Ergon only;
+    // the other apps say so on their sign-in card and keep the sign-in
+    if(!em.endsWith("@"+ALLOWED)){ role = "guest"; unlock(em); return; }
+    unlock(em);
     profile(user);
   }
   // Telos has a separate app for students
@@ -718,8 +722,8 @@ nav a:hover{transform:scale(1.08);color:var(--gold)}
       const name = meName || who.split("@")[0];
       const ini = name.split(/[\s._-]+/).filter(Boolean).map(s=>s[0]).join("").slice(0,2).toUpperCase();
       acct.innerHTML = '<button type="button" class="acct-btn" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu">'+
-        '<span class="avatar" aria-hidden="true">'+clean(ini)+'</span><span class="acct-name">'+clean(name)+'</span>'+(role ? '<span class="role-badge">'+(role === "student" ? "Student" : "Faculty")+'</span>' : '')+'<span class="caret" aria-hidden="true">▾</span></button>'+
-        '<div class="acct-menu" id="acctMenu"><div class="who"><b>'+clean(name)+'</b><span>'+(role === "student" ? "Student" : role === "faculty" ? "Professor" : "")+'</span><span>'+clean(who)+'</span></div><button type="button" id="acctOut" class="out">Sign out</button></div>';
+        '<span class="avatar" aria-hidden="true">'+clean(ini)+'</span><span class="acct-name">'+clean(name)+'</span>'+(role ? '<span class="role-badge">'+(role === "student" ? "Student" : role === "guest" ? "Guest" : "Faculty")+'</span>' : '')+'<span class="caret" aria-hidden="true">▾</span></button>'+
+        '<div class="acct-menu" id="acctMenu"><div class="who"><b>'+clean(name)+'</b><span>'+(role === "student" ? "Student" : role === "faculty" ? "Professor" : role === "guest" ? "Guest · Ergon only" : "")+'</span><span>'+clean(who)+'</span></div><button type="button" id="acctOut" class="out">Sign out</button></div>';
       const btn = document.getElementById("acctBtn"), menu = document.getElementById("acctMenu");
       btn.onclick = e=>{ e.stopPropagation(); setMenu(false); const on = !menu.classList.contains("on"); menu.classList.toggle("on", on); btn.setAttribute("aria-expanded", String(on)); };
       menu.onclick = e=>e.stopPropagation();
